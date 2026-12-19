@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta 1 de la gymkana</title>
+<meta name="claude:search" content="Una mini carta romántica para el móvil, parte de una gymkana de regalos de cumpleaños. Se abre tocando un sobre con un sello de lacre y muestra un mensaje, una galería de fotos que se desliza y una pista para encontrar el siguiente regalo. Estilo de carta de amor en tonos granate y rosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wine:#5b0f22;--wine2:#7a1830;--blush:#fbe3e7;--paper:light-dark(#fff8f8,#2a1219);--ink:light-dark(#3a0d18,#fbe3e7);--soft:light-dark(#8a4a58,#e6b6c0);--gold:#e8b04a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--wine2),var(--wine) 60%,#3a0814);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{position:fixed;inset:0;display:grid;place-items:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));text-align:center;color:var(--blush);transition:opacity .6s,visibility .6s;z-index:5}
+#cover.gone{opacity:0;visibility:hidden}
+.kicker{font:700 26px/1 Caveat,cursive;color:var(--gold)}
+.env{position:relative;width:min(78vw,320px);aspect-ratio:1.45;margin:26px auto 30px;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.env .back{position:absolute;inset:0;background:#f7d4da;border-radius:10px}
+.env .flap{position:absolute;inset:0 0 auto 0;height:62%;background:#efc0c9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;border-radius:10px 10px 0 0}
+.env .front{position:absolute;inset:0;background:linear-gradient(#f9dde2,#f3cad2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
+.seal{position:absolute;left:50%;top:56%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c0304a,#8e1228 70%);display:grid;place-items:center;font:28px/1 'DM Serif Display',serif;color:#ffd9df;box-shadow:inset 0 -4px 8px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.3);transition:transform .5s,opacity .5s;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.open .flap{transform:rotateX(180deg)}.open .seal{transform:scale(0);opacity:0}
+#cover h1{font:400 clamp(34px,9vw,46px)/1.05 'DM Serif Display',serif}
+.tap{margin-top:10px;font-size:15px;opacity:.8}
+</style>
+<section id="cover">
+  <div>
+    <p class="kicker">Prueba 1 de 5</p>
+    <button class="env" id="env" aria-label="Abrir la carta">
+      <span class="back"></span><span class="front"></span><span class="flap"></span>
+      <span class="seal">1</span>
+    </button>
+    <h1>Tienes una carta</h1>
+    <p class="tap">Toca el sobre para abrirla</p>
+  </div>
+</section>
+
+<style>
+main{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));opacity:0;transform:translateY(40px);transition:opacity .8s .2s,transform .8s .2s}
+main.show{opacity:1;transform:none}
+.letter{background:var(--paper);border-radius:22px;padding:30px 22px 26px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.num{display:flex;align-items:center;gap:10px;color:var(--soft);font-weight:700;font-size:14px}
+.num b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wine);color:var(--blush);font:20px/1 'DM Serif Display',serif}
+.letter h2{font:400 clamp(32px,8.5vw,42px)/1.05 'DM Serif Display',serif;margin:16px 0 14px;color:var(--ink)}
+.letter h2 i{color:#c0304a}
+.msg p+p{margin-top:12px}
+.msg .hand{font:700 26px/1.25 Caveat,cursive;color:#c0304a;margin-top:16px}
+.sample{font-size:13px;color:var(--soft);margin-top:18px;text-align:center}
+</style>
+<main id="main" aria-hidden="true">
+  <article class="letter">
+    <p class="num"><b>1</b> Primera parada</p>
+    <h2>Feliz cumpleaños, <i>mi amor</i></h2>
+    <div class="msg">
+      <p>Hoy no te voy a dar un regalo. Te voy a dar varios, pero vas a tener que ganártelos.</p>
+      <p>Cada carta te lleva a la siguiente. Lee bien, mira las fotos y sigue las pistas. Al final te espera algo muy especial.</p>
+      <p class="hand">¿Preparada? Empieza el juego.</p>
+    </div>
+
+<style>
+.gal{margin:24px -22px 0;position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.ph{flex:0 0 82%;scroll-snap-align:center;aspect-ratio:4/5;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;font-weight:700;position:relative}
+.ph svg{width:46px;height:46px;opacity:.9;margin:0 auto 8px;display:block}
+.ph span{font-size:15px}
+.ph em{position:absolute;left:14px;bottom:12px;font:700 22px/1 Caveat,cursive;font-style:normal}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.35;transition:.3s}
+.dots i.on{opacity:1;width:22px;border-radius:5px;background:#c0304a}
+</style>
+    <div class="gal">
+      <div class="track" id="track"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+<style>
+.clue{margin-top:26px;border:2px dashed #e7a3b0;border-radius:18px;padding:18px 18px 20px;background:light-dark(#fff0f2,#3a1720)}
+.clue h3{font:700 15px/1 Nunito;color:#c0304a;display:flex;gap:8px;align-items:center}
+.clue h3 svg{width:20px;height:20px}
+.clue p{font:700 25px/1.25 Caveat,cursive;margin-top:10px;color:var(--ink)}
+.reveal{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--wine);color:var(--blush);font:700 16px Nunito;cursor:pointer}
+.reveal:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none}
+</style>
+    <section class="clue">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg> Pista para el siguiente regalo</h3>
+      <button class="reveal" id="rv">Ver la pista</button>
+      <p id="clue" class="hidden">Donde dormimos abrazados, debajo de la almohada te espera la carta número 2.</p>
+    </section>
+
+    <p class="sample">Texto y fotos de ejemplo: aquí irá lo que tú me pases.</p>
+  </article>
+</main>
+
+<script>
+{
+const photos=[
+  ['#e46a85','#8e1228','Nuestra primera cita'],
+  ['#f2a65a','#c0304a','Aquel viaje'],
+  ['#9b5de5','#5b0f22','Mi foto favorita'],
+];
+const heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.4 4 6.4 4c2.2 0 3.8 1.3 5.6 3.4C13.8 5.3 15.4 4 17.6 4c4 0 6 4.4 4.4 7.7C19.5 16.4 12 21 12 21z"/></svg>';
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+track.innerHTML=photos.map(([a,b,t])=>`<div class="ph" style="background:linear-gradient(150deg,${a},${b})"><div>${heart}<span>Aquí va tu foto</span></div><em>${t}</em></div>`).join('');
+dots.innerHTML=photos.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+12));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+
+const env=document.getElementById('env'),cover=document.getElementById('cover'),main=document.getElementById('main');
+env.addEventListener('click',()=>{
+  env.classList.add('open');
+  setTimeout(()=>{cover.classList.add('gone');main.classList.add('show');main.removeAttribute('aria-hidden')},750);
+});
+document.getElementById('rv').addEventListener('click',e=>{e.target.classList.add('hidden');document.getElementById('clue').classList.remove('hidden')});
+}
+</script>
+</body>
+</html>
